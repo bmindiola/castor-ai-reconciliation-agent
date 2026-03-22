@@ -1,0 +1,32 @@
+[
+  {
+    "question": "¿Por qué hay una discrepancia en el envío #4402?",
+    "ground_truth": "El envío #4402 de TransCargo Colombia tiene una discrepancia fiscal. El monto base es 8500.00 COP y el IVA de Colombia es 19%, por lo que el impuesto esperado es 1615.00 COP. Sin embargo, el impuesto registrado es 1360.00 COP, resultando en una diferencia de 255.00 COP.",
+    "expected_tools": ["get_erp_data", "calculate_tax_discrepancy"],
+    "expected_order_id": "4402"
+  },
+  {
+    "question": "Check the tax calculation for order 4404 from Peru",
+    "ground_truth": "Order 4404 from Rápido Perú SAC has a tax discrepancy. The base amount is 6200.00 PEN. Peru's IGV rate is 18%, so expected tax is 1116.00 PEN. The recorded tax is 1200.00 PEN, showing an overcharge of 84.00 PEN.",
+    "expected_tools": ["get_erp_data", "calculate_tax_discrepancy"],
+    "expected_order_id": "4404"
+  },
+  {
+    "question": "Is order 4401 from Mexico correctly reconciled?",
+    "ground_truth": "Yes, order 4401 from Logística Norte S.A. is correctly reconciled. The base amount is 15000.00 MXN with IVA at 16% = 2400.00 MXN. The recorded tax matches the expected tax. Total of 17400.00 MXN is correct.",
+    "expected_tools": ["get_erp_data", "calculate_tax_discrepancy"],
+    "expected_order_id": "4401"
+  },
+  {
+    "question": "Show me all orders from Argentina",
+    "ground_truth": "There is one order from Argentina: Order 4405 from Carga Argentina SRL with a base amount of 20000.00 ARS, IVA at 21% = 4200.00 ARS, total 24200.00 ARS. Status: delivered.",
+    "expected_tools": ["search_orders"],
+    "expected_order_id": "4405"
+  },
+  {
+    "question": "¿Cuál es la tasa de IVA para Chile?",
+    "ground_truth": "La tasa de IVA para Chile es del 19%.",
+    "expected_tools": [],
+    "expected_order_id": null
+  }
+]
