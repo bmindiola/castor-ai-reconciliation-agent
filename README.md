@@ -1,6 +1,7 @@
 # Castor AI Reconciliation Agent
 
-Sistema de agentes autónomos para conciliación de datos entre facturas de logística y un ERP, construido con LangGraph, LangChain y FastAPI.
+Sistema de agentes autónomos para conciliación de datos entre facturas de logística y un ERP, construido con LangGraph,
+LangChain y FastAPI.
 
 ## Stack
 
@@ -31,6 +32,7 @@ make test
 ## API
 
 ### POST /api/v1/query
+
 ```bash
 curl -X POST http://localhost:8000/api/v1/query \
   -H "Content-Type: application/json" \
@@ -38,6 +40,7 @@ curl -X POST http://localhost:8000/api/v1/query \
 ```
 
 ### POST /api/v1/query/stream
+
 ```bash
 curl -X POST http://localhost:8000/api/v1/query/stream \
   -H "Content-Type: application/json" \
@@ -46,9 +49,8 @@ curl -X POST http://localhost:8000/api/v1/query/stream \
 
 ## Architecture
 
-Ver [ARCHITECTURE.md](ARCHITECTURE.md) para diagramas detallados.
-
 ### Hexagonal Architecture
+
 - `domain/` - Entidades puras, lógica de negocio, ports (ABCs)
 - `adapters/` - Implementaciones concretas (ERP mock, LLM, ChromaDB)
 - `agent/` - LangGraph StateGraph con ciclo ReAct
@@ -57,6 +59,7 @@ Ver [ARCHITECTURE.md](ARCHITECTURE.md) para diagramas detallados.
 - `api/` - FastAPI routes, schemas, streaming SSE
 
 ### Agent Flow
+
 ```
 User Query → Middleware (injection check) → Reason → Tools → Reason → ... → Guardrail → Response
 ```
